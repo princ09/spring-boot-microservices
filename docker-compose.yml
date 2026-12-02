@@ -1,0 +1,4 @@
+services:
+  discovery: { build: { context: ., dockerfile: discovery-server/Dockerfile }, ports: ["8761:8761"] }
+  inventory: { build: { context: ., dockerfile: inventory-service/Dockerfile }, environment: { EUREKA_URL: "http://discovery:8761/eureka" }, depends_on: [discovery] }
+  orders: { build: { context: ., dockerfile: order-service/Dockerfile }, environment: { EUREKA_URL: "http://discovery:8761/eureka" }, ports: ["8082:8082"], depends_on: [discovery, inventory] }
